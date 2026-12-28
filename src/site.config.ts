@@ -3,8 +3,6 @@ import type { CardListData, Config, IntegrationUserConfig, ThemeUserConfig } fro
 export const site = 'https://niccolum.dev'
 
 export const email = 'me@niccolum.dev'
-export const matrixId = '@cclvi256:fedora.im'
-export const matrixUrl = `https://matrix.to/#/${matrixId}`
 
 export const theme = {
   // [Basic]
@@ -70,8 +68,8 @@ export const theme = {
     /** Optional details about the social media accounts for this site. */
     social: [
       { icon: 'github', label: 'GitHub', href: 'https://github.com/cclvi256' },
+      { icon: 'matrix', label: 'Matrix', href: 'https://matrix.to/#/@cclvi256:fedora.im' },
       { icon: 'telegram', label: 'Telegram', href: 'https://t.me/cclvi256' },
-      { icon: 'matrix', label: 'Matrix', href: matrixUrl },
       { icon: 'email', label: 'Email', href: `mailto:${email}` },
       { icon: 'rss', label: 'RSS', href: '/rss.xml' }
     ]
