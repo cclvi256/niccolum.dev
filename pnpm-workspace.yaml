@@ -1,0 +1,10 @@
+packages:
+  - packages/pure
+
+# Astro and the theme share plugins imported by the site configuration.
+nodeLinker: hoisted
+
+# Both packages ship native binaries through optional dependencies.
+allowBuilds:
+  esbuild: false
+  sharp: false

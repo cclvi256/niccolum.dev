@@ -59,9 +59,9 @@ See [astro-theme-pure](https://www.npmjs.com/package/astro-pure) on npm.
 > [!WARNING]
 > Astro 6.0+ requires Node.js 22.12.0 or newer. Odd-numbered Node.js versions such as 23 are not supported by Astro.
 
-You can choose one of the following methods for project development:
+Install both tools for local development:
 
-- [Bun](https://bun.com/get)
+- [pnpm](https://pnpm.io/installation) 12.31.0
 - [Node.js](https://nodejs.org/)
 
 For deployment methods using container like [Docker](https://docs.docker.com/get-started/get-docker) & [Docker Compose](https://docs.docker.com/compose/install), please refer the documention [Using Docker Compose](https://astro-pure.js.org/docs/setup/using-docker-compose).
@@ -80,19 +80,13 @@ For deployment methods using container like [Docker](https://docs.docker.com/get
 2. Install dependencies:
 
    ```shell
-   bun install
+   pnpm install --frozen-lockfile
    ```
 
 3. Start the development server:
 
    ```shell
-   bun dev
-   # or
-   pnpm dev
-   # or
-   yarn run dev
-   # or
-   npm run dev
+   pnpm run dev
    ```
 
    The development server runs at <http://localhost:4321> by default.
@@ -102,7 +96,7 @@ For deployment methods using container like [Docker](https://docs.docker.com/get
 After setting up either development environment, you can create a new blog article:
 
 ```shell
-bun pure new
+pnpm run pure new
 ```
 
 ## Deployment
@@ -112,7 +106,7 @@ bun pure new
 Build the production site into the `./dist` directory:
 
 ```shell
-bun run build
+pnpm run build
 ```
 
 Once the build is complete, the generated static files will be located in the `./dist` directory. You can deploy this directory to any platform that supports static site hosting.
@@ -120,7 +114,7 @@ Once the build is complete, the generated static files will be located in the `.
 Preview the production build locally:
 
 ```shell
-bun preview
+pnpm run preview
 ```
 
 ### Static hosting platforms

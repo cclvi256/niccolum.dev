@@ -3,16 +3,12 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import checkFunc from './check.mjs'
 import minimist from './libs/minimist.cjs'
 import newFunc from './new.mjs'
 
 const args = minimist(process.argv.slice(2))
 
 switch (args._[0]) {
-  case 'check':
-    await checkFunc()
-    break
   case 'new': {
     const newArgs = process.argv.slice(3)
     newFunc(newArgs)
@@ -31,7 +27,6 @@ switch (args._[0]) {
   }
   case 'help': {
     console.log('Usage:')
-    console.log('  check - Check envirionment and run corresponding adaption code')
     console.log('  new [args] - Create new post on blog collection')
     console.log('  info - Show this info message')
     console.log('  help - Show this help message')

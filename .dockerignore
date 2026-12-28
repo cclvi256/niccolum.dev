@@ -87,4 +87,3 @@ old_blog
 ignore.*
 /src/content/blog/test.*
 /test/
-bunfig.toml
