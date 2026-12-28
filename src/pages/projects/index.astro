@@ -1,5 +1,6 @@
 ---
 import { Button } from 'astro-pure/user'
+import { email } from '@/site-config'
 import PageLayout from '@/layouts/CommonPage.astro'
 import Sponsorship from '@/components/projects/Sponsorship.astro'
 import KeyIcon from '@/assets/icons/key.svg'
@@ -30,7 +31,7 @@ const headings = [
   <p>Please leave a message or contact me proactively after sponsorship. My email is:
     <code style='cursor: pointer'
       onclick='const m=atob(this.textContent);alert(m);window.open(`mailto:${m}`,"_blank")'
-    >aUBjY2x2aS5jYwo=</code>
+    >{btoa(email)}</code>
     (click code to transform base64).
   </p>
 </PageLayout>

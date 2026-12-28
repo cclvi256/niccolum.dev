@@ -1,5 +1,6 @@
 ---
 import { Spoiler } from 'astro-pure/user'
+import { matrixId, matrixUrl } from '@/site-config'
 import PageLayout from '@/layouts/CommonPage.astro'
 import Substats from '@/components/about/Substats.astro'
 
@@ -35,6 +36,12 @@ const headings = [
         link: 'https://t.me/cclvi256_chan',
         text: 'subscribers',
         api: 'telegram/cclvi256_chan'
+      },
+      {
+        platform: 'Matrix',
+        icon: 'matrix',
+        link: matrixUrl,
+        text: matrixId
       }
     ]}
   />
