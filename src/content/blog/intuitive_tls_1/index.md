@@ -1,5 +1,5 @@
 ---
-title: "Intuitive TLS (I): The mathematical bedrock"
+title: "Intuitive TLS (I): The cryptographic bedrock"
 description: A brief, intuitive introduction to the cryptographic foundations of TLS
 publishDate: 2026-01-09T00:00:00Z
 tags: 
@@ -57,7 +57,9 @@ $$
 
 So we can encrypt $m$ with the public key $(n, e)$, and only those who have the private key $(n, d)$ can decrypt it.
 
-I assume proving this theorem in the blog would be boring, just like mathematics classes in middle school, so I will not prove it on this page. For readers who are interested, I recommend Googling it or asking an LLM chatbot ~~or even LLM agents for rich readers~~. By the way, the explanations above are based on number theory, but if you know discrete mathematics, the underlying nature is much easier to see.
+I assume proving this theorem in the blog would be boring, just like mathematics classes in middle school, so I will not prove it on this page. For readers who are interested, I recommend Googling it or asking an LLM chatbot ~~or even LLM agents for rich readers~~.
+
+By the way, if you know the Chinese remainder theorem, there's another way to see why this works. Since $n$ is the product of two distinct primes $p$ and $q$, it suffices to check that decryption gives us back $m$ modulo $p$ and modulo $q$.
 
 ## Elliptic curve cryptography
 
@@ -100,6 +102,39 @@ $$
     &= M
 \end{aligned}
 $$
+
+## Signing and authentication
+
+Now that I've introduced RSA and ECC and shown how to encrypt some data with them, let's come to **signing** and **authentication**.
+
+With public-key encryption, you encrypt a message with the receiver's public key so that only someone with the corresponding private key can read it. Signing does something different. You sign a message with your private key, and anyone with access to your public key can verify the signature and check that the message hasn't been altered.
+
+Digital signatures are also useful for authentication. Suppose Alice (the **verifier**) wants to authenticate Bob (the **claimant** or **prover**). She can send Bob a fresh, unpredictable challenge and ask him to sign it with his private key. She then verifies the signature using his authenticated public key. This is called **signature-based challenge-response authentication**.
+
+For RSA, the exponents we used for encryption and decryption switch roles. Let's call the encoded message $h$ and the signature $s$. We sign with the private exponent $d$ and verify with the public exponent $e$:
+
+$$
+\begin{aligned}
+    s &= h^d \mod n \\
+    h' &= s^e \mod n
+\end{aligned}
+$$
+
+The verifier then checks whether $h'$ is a valid encoding of the message. In practice, a signature scheme such as RSA-PSS uses a hash of the message and a random salt to construct this encoding.
+
+There are several ways to sign messages with ECC, including ECDSA and Schnorr signatures. The maths is a bit more complicated, so I'd rather leave it out of this post. I think RSA already gives us a good intuition for how signing works.
+
+## Key exchange (KEX)
+
+Although we've seen how to encrypt a message using RSA or ECC, public-key encryption is much slower than symmetric encryption. There's also a limit to how much data we can encrypt in one go (usually less than 1 KiB). So we usually encrypt the message itself with a symmetric cipher such as AES or ChaCha20.
+
+With public-key cryptography, you can share your public key with everyone because it's hard to derive your private key from it. With symmetric encryption, there's **no public key**. Anyone with the secret key can decrypt the message. So how do Alice and Bob get the same secret key in the first place?
+
+We can combine the advantages of both approaches. Alice and Bob can use **public-key cryptography** to establish a shared secret, then derive keys from it for **symmetric encryption**.
+
+With **key transport**, one party chooses the secret and sends it to the other in encrypted form. For example, in TLS 1.2 with RSA key transport, the client encrypts a premaster secret with the server's RSA public key, and the server decrypts it with its private key. TLS 1.3 dropped RSA key transport.
+
+With **key agreement**, both parties contribute to the shared secret. A classic example is **elliptic-curve Diffie–Hellman (ECDH)**. Suppose Alice and Bob each choose a random private key, $a$ and $b$, respectively. Using the same base point $G$ on the elliptic curve, they derive their public keys $aG$ and $bG$ and send them to each other. Now Alice has her private key $a$ and Bob's public key $bG$, while Bob has his private key $b$ and Alice's public key $aG$. Each multiplies the other person's public key by their own private key. They both arrive at the same point: $a(bG) = abG = b(aG)$. They can then use the $x$-coordinate of this point as a shared secret from which to derive their encryption keys.
 
 ## For readers who are good at mathematics
 
